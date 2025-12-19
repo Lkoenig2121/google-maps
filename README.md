@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Google Maps Clone
 
-## Getting Started
+A full-featured Google Maps clone built with Next.js, TypeScript, Tailwind CSS, Node.js, and Express. This application provides an interactive map interface with location-based search, filtering, and detailed place information.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 🗺️ Interactive Google Maps integration
+- 📍 Automatic geolocation detection
+- 🔍 Search and filter places (Restaurants, Hotels, Things to do, etc.)
+- 📋 Detailed place information panels
+- ⭐ Ratings and reviews display
+- 📱 Responsive design
+- 🎨 Modern UI with Tailwind CSS
+
+## Prerequisites
+
+- Node.js 18+ and npm
+- Google Maps API key with the following APIs enabled:
+  - Maps JavaScript API
+  - Places API
+  - Geocoding API
+
+## Setup Instructions
+
+1. **Clone the repository** (if applicable) or navigate to the project directory:
+   ```bash
+   cd google-maps
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Get a Google Maps API Key**:
+   - Go to [Google Cloud Console](https://console.cloud.google.com/)
+   - Create a new project or select an existing one
+   - Enable the required APIs (Maps JavaScript API, Places API, Geocoding API)
+   - Create credentials (API Key)
+   - Restrict the API key to your domain (optional but recommended)
+
+4. **Configure environment variables**:
+   - Create a `.env.local` file in the root directory:
+     ```env
+     NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_api_key_here
+     PORT=3001
+     ```
+
+5. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+
+6. **Open your browser**:
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+   **Note**: The Express server (`server.js`) is no longer needed as we use Next.js API routes. You can ignore it or remove it if you prefer.
+
+## Project Structure
+
+```
+google-maps/
+├── app/
+│   ├── page.tsx          # Main map page component
+│   ├── layout.tsx        # Root layout
+│   └── globals.css       # Global styles
+├── components/
+│   ├── FilterButtons.tsx # Filter buttons component
+│   └── ResultsPanel.tsx  # Results and details panel
+├── server.js             # Express backend server
+├── package.json          # Dependencies and scripts
+└── README.md            # This file
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Allow Location Access**: When you first open the app, allow location access to use your current position.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Filter Places**: Use the filter buttons at the top to search for:
+   - Restaurants
+   - Hotels
+   - Things to do
+   - Gas Stations
+   - Shopping
+   - Gyms
 
-## Learn More
+3. **View Results**: Click on any place marker on the map or any result in the list to see detailed information including:
+   - Photos
+   - Ratings and reviews
+   - Address and contact information
+   - Opening hours
+   - Website links
 
-To learn more about Next.js, take a look at the following resources:
+4. **Navigate**: The map will automatically adjust to show all results, and clicking on a place will center the map on that location.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The Next.js API routes provide the following endpoints:
 
-## Deploy on Vercel
+- `POST /api/places` - Search for places by type and location
+- `POST /api/place-details` - Get detailed information about a specific place
+- `GET /api/place-photo` - Proxy for Google Places photos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Technologies Used
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js 16** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Express** - Backend server
+- **Google Maps JavaScript API** - Map rendering
+- **Google Places API** - Place search and details
+
+## Notes
+
+- The app uses your browser's geolocation API to detect your current position
+- If geolocation is denied, the app defaults to New York City
+- Make sure your Google Maps API key has billing enabled (Google provides free credits)
+- The dark map with "For development purposes only" watermark appears when:
+  - The API key is not configured
+  - Billing is not enabled on your Google Cloud project
+  - The API key has restrictions that prevent it from working
+- The Next.js dev server runs on port 3000
+
+## Troubleshooting
+
+- **Map not loading**: Check that your Google Maps API key is correctly set in `.env.local`
+- **No results showing**: Verify that Places API is enabled in your Google Cloud Console
+- **CORS errors**: Ensure the Express server is running on port 3001
+- **Location not working**: Check browser permissions for location access
+
+## License
+
+MIT
